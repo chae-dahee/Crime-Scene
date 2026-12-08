@@ -11,17 +11,17 @@ description: 검증된 추리게임 시나리오 문서와 생성된 이미지�
 
 - 시나리오 문서, `.agents/skills/scenario-design/SKILL.md`, `.dah/scenario-registry.md`를 읽는다.
 - 중복 목록에서 입력 문서와 연결된 항목 및 시나리오 번호를 확인한다. 연결 정보가 없거나 불분명하면 추측하지 않고 구현을 멈춘다.
-- `assets/scenarioN/`에 장소 배경과 용의자 초상이 있는지 확인한다. 이미지가 없으면 임시 이미지를 만들지 않고 구현을 멈춘다.
+- `assets/scenarioN/`에 장소 배경과 용의자·피해자 초상이 있는지 확인한다. 이미지가 없으면 임시 이미지를 만들지 않고 구현을 멈춘다.
 - 구현에 필요한 정보가 문서에 없을 때만 사용자에게 묻는다.
 
 ## 구현 범위
 
 - `server/src/types.ts`의 구조를 따라 `server/src/scenarios/`에 시나리오 파일을 만들고 `server/src/scenarios/index.ts`에 등록한다.
 - `js/art.js`에 장소 배경을 연결하고, 탐색 맵에 쓸 평면도를 만든다.
-- `js/map.js`에 탐색 맵과 용의자 위치를 정의한다.
+- `js/map.js`에 탐색 맵과 용의자 위치, 피해자가 숨진 장소를 정의한다.
 - `js/game.js`의 로비 목록에 시나리오를 추가한다.
 - 기존 시나리오 파일은 코드 구조를 확인하는 데만 참고한다.
-- 용의자와 피해자 초상을 `assets/scenarioN/characters/`의 이미지로 연결한다.
+- 용의자와 피해자 초상을 `assets/scenarioN/characters/`의 이미지로 연결하고, 피해자의 사망 상태를 문서대로 적는다.
 
 ## 구현 원칙
 
@@ -34,7 +34,7 @@ description: 검증된 추리게임 시나리오 문서와 생성된 이미지�
 ### 장소와 spot
 
 - spot 좌표는 실제 배경 이미지를 보고, 이미지 속 단서 사물이나 흔적의 위치에 맞춰 정한다.
-- spot이 용의자 초상이 서는 자리나 다른 spot과 겹치지 않게 한다.
+- spot이 다른 spot과 겹치지 않게 한다.
 - spot 문구와 단서 설명은 `.agents/skills/scenario-design/SKILL.md`의 단서와 추리 원칙을 따른다.
 - 단서가 없는 spot은 장소의 분위기나 배경 사실을 보여 주되, 추리를 대신하지 않는다.
 

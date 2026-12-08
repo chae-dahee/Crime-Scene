@@ -15,21 +15,21 @@ export const lighthouse: Scenario = {
   clues: {
     torn_log: { name: '찢긴 등대 일지', icon: 'doc', desc: '마지막 장에 "오늘 밤은 불을 켜지 않는다. 그 배가 오지 않도록." 바로 앞 한 페이지가 찢겨 나갔다.' },
     lamp_valve: { name: '잠긴 연료 밸브', icon: 'lamp', desc: '램프 연료 밸브가 손으로 끝까지 잠겨 있다. 고장이 아니라 누군가 일부러 불을 껐다.' },
-    broken_rail: { name: '부러진 난간', icon: 'foot', desc: '계단 꼭대기 난간이 부러져 있고 벽에 긁힌 자국이 있다. 두 사람이 엉켜 싸운 흔적이다.' },
+    broken_rail: { name: '부러진 난간', icon: 'foot', desc: '계단 꼭대기 난간이 부러져 있고 벽에 긁힌 자국이 있다.' },
     oil_spill: { name: '쏟아진 램프 기름', icon: 'can', desc: '램프실 아래 바닥에 기름이 쏟아져 있고, 그 위를 밟고 나간 장화 자국이 있다.' },
     camera: { name: '서준의 카메라', icon: 'camera', desc: '민박 침대 위의 카메라. 메모리 카드에 어젯밤 찍은 사진이 남아 있다.' },
     shadow_photo: { name: '두 그림자 사진', icon: 'photo', desc: '밤 11시 40분, 불 꺼진 등대 꼭대기에 사람 그림자 두 개가 찍혀 있다. 한 명은 체격이 다부지다.' },
     rope: { name: '낯선 밧줄', icon: 'rope', desc: '선착장 기둥에 감긴 파란 합성 밧줄. 섬 어선은 마 밧줄만 쓴다. 물때 하나 없는 새것이고, 바다 쪽 끝이 칼로 잘려 있다.' },
     fuel_can: { name: '외지 연료통', icon: 'can', desc: '방수포 아래 숨겨진 연료통 여섯 개. 섬에서 쓰지 않는 상표이고 겉에 외국어가 적혀 있다.' },
     binoculars: { name: '탁자 위 쌍안경', icon: 'lens', desc: '해녀 작업장 탁자의 쌍안경. 등대 앞 암초 쪽 바다에 초점이 맞춰져 있다.' },
-    signal: { name: '해녀의 증언', icon: 'voice', desc: '"그날 밤 앞바다에서 불빛이 세 번씩 깜박였어. 만석 영감이 그 배를 지켜봐 달라고 부탁했지."' },
+    signal: { name: '해녀의 증언', icon: 'voice', desc: '그날 밤 앞바다에서 불빛이 세 번씩 깜박였어. 만석 영감이 그 배를 지켜봐 달라고 부탁했지.' },
     dry_gear: { name: '말라 있는 물질 도구', icon: 'glove', desc: '물옷과 테왁, 망사리가 바싹 말라 있다. 어제는 아무도 물질을 나가지 않았다.' },
     lantern: { name: '바닥난 랜턴', icon: 'lamp', desc: '작업장 랜턴의 기름이 바닥나 있다. 누군가 밤새 이곳에 있었다.' },
     old_accident: { name: '30년 전 사고', icon: 'voice', desc: '30년 전 문정희의 남편이 탄 배가 등대 앞 암초에 걸렸다. 강만석의 신고가 늦었다는 소문이 돌았다.' },
     dock_witness: { name: '선착장 목격담', icon: 'voice', desc: '불이 꺼진 뒤 작은 보트가 선착장에 붙었다가, 문정희를 보고 밧줄을 끊고 달아났다.' },
     forbidden: { name: '반대당한 만남', icon: 'voice', desc: '강만석은 하늘과 서준의 만남을 반대했다.' },
     resort_plan: { name: '리조트 조감도', icon: 'doc', desc: '등대 자리에 호텔이 그려진 "해무도 리조트" 조감도. 투자 유치 기한은 이번 달 말이다.' },
-    oily_boots: { name: '기름 묻은 장화', icon: 'shoe', desc: '이장 집 현관의 장화. 밑창에 등대 램프 기름이 묻어 있고, 밑창 무늬가 등대 바닥의 기름 장화 자국과 같다.' },
+    oily_boots: { name: '기름 묻은 장화', icon: 'shoe', desc: '이장 집 현관의 장화. 밑창에 기름이 묻어 번들거린다.' },
     torn_page: { name: '찢긴 일지 페이지', icon: 'doc', desc: '"덕배가 부른 배가 15일 밤 들어온다. 리조트 돈을 마련하려는 밀수선이다. 불이 꺼지면 암초 때문에 들어오지 못한다." 15일은 사건 당일이다.' },
   },
 
@@ -40,7 +40,7 @@ export const lighthouse: Scenario = {
       spots: [
         { id: 'log', label: '등대 일지', x: 25, y: 67, medium: true, clue: 'torn_log', text: '책상 위에 등대 일지가 펼쳐져 있다. 마지막 장에 "오늘 밤은 불을 켜지 않는다. 그 배가 오지 않도록."이라고 적혀 있다. 바로 앞 한 페이지가 찢겨 나갔다.' },
         { id: 'lamp', label: '램프실', x: 52, y: 20, medium: true, clue: 'lamp_valve', text: '램프실의 연료 밸브가 끝까지 잠겨 있다. 고장 난 곳은 없다. 누군가 손으로 불을 껐다.' },
-        { id: 'rail', label: '계단 난간', x: 80, y: 53, medium: true, clue: 'broken_rail', text: '계단 꼭대기 난간이 부러져 있다. 벽에는 손톱으로 긁은 듯한 자국이 있다. 누군가 위에서 엉켜 싸웠다.' },
+        { id: 'rail', label: '계단 난간', x: 80, y: 53, medium: true, clue: 'broken_rail', text: '계단 꼭대기 난간이 부러져 있다. 벽에는 손톱으로 긁은 듯한 자국이 있다.' },
         { id: 'oil', label: '바닥', x: 52, y: 88, medium: true, clue: 'oil_spill', text: '램프실 아래 바닥에 램프 기름이 쏟아져 있다. 기름을 밟고 나간 장화 자국이 문 쪽으로 이어진다.' },
       ],
     },
@@ -59,7 +59,7 @@ export const lighthouse: Scenario = {
       spots: [
         { id: 'plan', label: '액자', x: 77, y: 29, medium: true, clue: 'resort_plan', text: '"해무도 리조트" 조감도다. 등대가 있던 자리에 호텔이 그려져 있다. 아래에 "투자 유치 기한: 이번 달 말"이라고 적혀 있다.' },
         { id: 'desk', label: '책상', x: 70, y: 72, medium: true, text: '마을 회의록이다. 등대 철거 안건에 반대한 사람은 강만석 한 명뿐이다.' },
-        { id: 'boots', label: '장화', x: 92, y: 88, medium: true, clue: 'oily_boots', text: '현관에 장화가 놓여 있다. 밑창에 기름이 묻어 번들거린다. 냄새를 맡아 보니 등대 램프 기름이다. 밑창 무늬가 등대 바닥에 찍힌 장화 자국과 같다.' },
+        { id: 'boots', label: '장화', x: 92, y: 88, medium: true, clue: 'oily_boots', text: '현관에 장화가 놓여 있다. 밑창에 기름이 묻어 번들거리고, 기름 냄새가 진하다.' },
       ],
     },
     {
@@ -88,10 +88,10 @@ export const lighthouse: Scenario = {
       id: 'hanul', name: '강하늘', role: '등대지기의 손녀',
       portrait: { image: 'assets/scenario3/characters/hanul.png' },
       intro: '등대지기의 손녀다. 눈가가 붉게 부어 있다.',
-      talk: '할아버지는 사고로 돌아가신 거예요. 계단이 가파르니까요. 저는 이 섬을 떠나고 싶었지만, 할아버지를 해친 적은 없어요.',
+      talk: '할아버지는 사고로 돌아가신 걸 거예요. 계단이 가파르니까요. 저는 이 섬을 떠나고 싶었지만, 할아버지를 해친 적은 없어요.',
       reactions: {
         torn_log: { text: '…맞아요, 제가 찢었어요. 할아버지가 일부러 불을 껐다는 게 알려지면 할아버지가 나쁜 사람이 될 것 같았어요. 여기요, 읽어 보세요.', gives: 'torn_page' },
-        lamp_valve: { text: '할아버지는 40년 동안 한 번도 불을 끈 적이 없어요. 그날은… 제가 말씀드리기 어려워요.' },
+        lamp_valve: { text: '할아버지는 40년 동안 한 번도 불을 끈 적이 없어요. 그날은… 제가 말씀드리기 어려워요.', known: { clue: 'torn_page', text: '…할아버지가 직접 끄신 거예요. 그 배가 못 들어오게 하려고요. 페이지에 적힌 그대로예요.' } },
         resort_plan: { text: '이장님은 매일 찾아왔어요. 땅을 팔면 육지 대학 학비도 해결된다고요. 할아버지는 등대를 지킬 사람이 저밖에 없다고 하셨지만… 솔깃했던 건 사실이에요.' },
         broken_rail: { text: '그날 저녁 할아버지랑 크게 다퉜어요. 대학 얘기를 꺼냈는데 서준 씨 얘기까지 나와서…. 제가 나올 때까진 멀쩡했어요. 정말이에요.' },
         oil_spill: { text: '그 장화 자국이요? 제 건 아니에요. 저는 그날 운동화를 신었어요.' },
@@ -141,7 +141,7 @@ export const lighthouse: Scenario = {
       reactions: {
         fuel_can: { text: '그 통… 지난달에 그 배가 내려놓고 간 거야. 그날 해 질 녘에 만석 영감이 찾아와서 오늘 밤 그 배가 또 온다고, 지켜봐 달라더군. 밤에 앞바다에서 불빛이 세 번씩 깜박였어. 큰 배는 암초 앞에서 멈춰 섰지.', gives: 'signal' },
         binoculars: { text: '그래, 내 거야. 그날 밤 여기서 바다를 보고 있었어. 선착장에 뭐가 남았는지는 봤나?' },
-        dry_gear: { text: '…폭풍에 물질은 무슨. 그래, 둘러댔어. 종일 여기 있었어. 해 질 녘에 만석 영감이 왔을 때도.', again: '말했잖아! 더 캐묻지 마.' },
+        dry_gear: { text: '…폭풍에 물질은 무슨. 종일 여기 있었어. 해 질 녘에 만석 영감이 왔을 때도.', again: '말했잖아! 더 캐묻지 마.' },
         lantern: { text: '밤새 바다를 봤으니까. 영감이 부탁한 일이야. …더는 묻지 마.' },
         lamp_valve: { text: '불이 꺼지는 건 봤어. 누가 껐는지는… 영감 체면도 있고, 내가 말할 일이 아니야.' },
         broken_rail: { text: '불이 꺼지고 나서 걱정이 돼서 등대 아래까지 갔어. 위에서 고함 소리가 났어. 바람 소리인 줄 알았지. …올라가 보진 않았어.' },
@@ -178,6 +178,12 @@ export const lighthouse: Scenario = {
       ],
     },
   ],
+  victim: {
+    name: '강만석',
+    role: '등대지기',
+    portrait: { image: 'assets/scenario3/characters/kang-manseok.png' },
+    death: '강만석은 나선 계단 아래 바닥에 쓰러져 있다. 한쪽 다리가 꺾였고 팔이 몸 아래 깔려 부러져 있다. 높은 곳에서 떨어진 것 같다.',
+  },
 
   accusation: {
     code: 'HAEMUDO · CASE 03',

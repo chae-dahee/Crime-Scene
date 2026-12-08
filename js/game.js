@@ -104,7 +104,7 @@ function enterPlay() {
   $('hint-btn').disabled = false;
   show('play');
   if (map) {
-    Minimap.init(state.scenarioId, sc.locations, (id) => openLocation(sc.locations.find((l) => l.id === id)));
+    Minimap.init(state.scenarioId, sc.locations, (id) => openLocation(sc.locations.find((l) => l.id === id)), sc.victim);
     openMap();
   } else {
     openLocation(sc.locations.find((l) => l.id === sc.start));
@@ -140,6 +140,9 @@ function markNav(key, id) {
 function enterScene(html, mapMode = false) {
   const scene = $('scene');
   scene.innerHTML = html;
+  scene.classList.remove('talking');
+  $('people').innerHTML = '';
+  $('people').classList.remove('talking');
   scene.classList.toggle('map-mode', mapMode);
   scene.classList.remove('enter');
   void scene.offsetWidth;
@@ -174,38 +177,66 @@ function openLocation(loc) {
     $('scene').appendChild(hs);
   });
   if (map) {
+    const victim = state.scenario.victim;
+    if (victim && map.victim === loc.id) {
+      const card = addPerson(victim, 'victim', () => viewVictim(victim, card));
+    }
     state.scenario.suspects.filter((s) => map.suspects[s.id] === loc.id).forEach((sus) => {
-      const fig = document.createElement('button');
-      fig.className = 'room-suspect';
-      fig.style.left = `${map.stand[sus.id]}%`;
-      fig.innerHTML = `${ART.portrait(sus.portrait)}<span class="tag">${sus.name}</span>`;
-      fig.addEventListener('click', () => talkInRoom(sus, fig));
-      $('scene').appendChild(fig);
+      const card = addPerson(sus, '', () => talkInRoom(sus, card));
     });
   }
   say('', loc.desc);
 }
 
+function addPerson(person, kind, onClick) {
+  const card = document.createElement('button');
+  card.className = `person ${kind}`;
+  card.innerHTML = `<span class="mini">${ART.portrait(person.portrait)}</span><span class="tag">${person.name}</span>`;
+  card.addEventListener('click', onClick);
+  $('people').appendChild(card);
+  return card;
+}
+
 // 맵 시나리오는 별도 심문 화면 없이 방 안에서 대화한다.
-function talkInRoom(sus, fig) {
-  if (state.view.sus) return;
+function talkInRoom(sus, card) {
+  if (state.view.focus) return;
   state.view.sus = sus;
   setTarget(sus);
   Minimap.meet(sus);
-  fig.classList.add('active');
-  $('scene').classList.add('talking');
+  focusPerson(sus, card);
   say('', sus.intro, null, suspectChoices(sus));
 }
 
-function stepBack(sus) {
+function viewVictim(victim, card) {
+  if (state.view.focus) return;
+  focusPerson(victim, card);
+  say(victim.name, victim.death, null, backChoice());
+}
+
+function focusPerson(person, card) {
+  state.view.focus = person;
+  card.classList.add('active');
+  $('scene').classList.add('talking');
+  $('people').classList.add('talking');
+  $('scene').insertAdjacentHTML('beforeend', `<div class="portrait ${card.classList.contains('victim') ? 'victim' : ''}">${ART.portrait(person.portrait)}</div>`);
+}
+
+function stepBack() {
+  const person = state.view.focus;
+  state.view.focus = null;
   state.view.sus = null;
   setTarget(null);
   $('scene').classList.remove('talking');
-  const fig = $('scene').querySelector('.room-suspect.active');
-  fig.classList.remove('active');
-  fig.blur();
-  say('', `${sus.name}에게서 물러났다.`);
+  $('people').classList.remove('talking');
+  $('scene').querySelector('.portrait').remove();
+  const card = $('people').querySelector('.person.active');
+  card.classList.remove('active');
+  card.blur();
+  say('', `${person.name}에게서 물러났다.`);
 }
+
+const backChoice = () => [{ label: '물러난다', key: 'Esc', run: stepBack }];
+const focusChoices = () => (state.view.sus ? suspectChoices(state.view.sus) : state.view.focus ? backChoice() : []);
 
 // 심문
 function openSuspect(sus) {
@@ -222,14 +253,14 @@ function suspectChoices(sus) {
   const choices = [
     { label: '이야기를 듣는다', run: () => say(sus.name, sus.talk, null, suspectChoices(sus)) },
   ];
-  if (currentMap()) choices.push({ label: '물러난다', key: 'Esc', run: () => stepBack(sus) });
+  if (currentMap()) choices.push(...backChoice());
   return choices;
 }
 
 async function present(clueId) {
   const sus = state.view.sus;
   const r = await act('present', { suspect: sus.id, clue: clueId });
-  const portrait = $('scene').querySelector('.portrait, .room-suspect.active');
+  const portrait = $('scene').querySelector('.portrait');
   portrait.classList.remove('shaken');
   void portrait.offsetWidth;
   if (r.reacted) portrait.classList.add('shaken');
@@ -299,7 +330,7 @@ function renderClues() {
 function pickClue(clue) {
   if (state.view.sus) return present(clue.id);
   $('dialog').classList.add('shown');
-  say(clue.name, clue.desc);
+  say(clue.name, clue.desc, null, focusChoices());
 }
 
 function setTarget(sus) {
@@ -310,7 +341,7 @@ function setTarget(sus) {
 // 힌트 광고: 서버가 티켓을 발급한 뒤 광고를 보여 주고, 시청 시간을 확인한 서버가 힌트를 준다.
 function narrate(text) {
   $('dialog').classList.add('shown');
-  say('✦ 힌트', text, null, state.view.sus ? suspectChoices(state.view.sus) : []);
+  say('✦ 힌트', text, null, focusChoices());
   $('dialog').classList.add('hint');
 }
 
@@ -409,14 +440,14 @@ $('accuse-btn').addEventListener('click', openAccuse);
 $('hint-btn').addEventListener('click', requestHint);
 $('leave-room').addEventListener('click', openMap);
 const narrow = matchMedia('(max-width: 860px)');
-const placeClues = () => (narrow.matches ? $('scene').before($('clue-panel')) : $('accuse-btn').parentElement.before($('clue-panel')));
+const placeClues = () => (narrow.matches ? $('people').before($('clue-panel')) : $('accuse-btn').parentElement.before($('clue-panel')));
 narrow.addEventListener('change', placeClues);
 placeClues();
 // Esc는 대화 → 방 → 맵 순으로 한 단계씩 물러난다.
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || !currentMap() || !$('play').classList.contains('active')) return;
   if (document.querySelector('.modal.open')) return;
-  if (state.view.sus) stepBack(state.view.sus);
+  if (state.view.focus) stepBack();
   else if (state.view.type === 'location') openMap();
 });
 $('accuse-submit').addEventListener('click', submitAccuse);
