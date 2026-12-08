@@ -47,6 +47,13 @@ export interface Suspect {
   hints: { clue: string; text: string }[];
 }
 
+export interface Victim {
+  name: string;
+  role: string;
+  portrait: Portrait;
+  death: string;
+}
+
 export interface Question {
   key: string;
   label: string;
@@ -61,6 +68,7 @@ export interface Scenario {
   clues: Record<string, Clue>;
   locations: Location[];
   suspects: Suspect[];
+  victim?: Victim;
   accusation: {
     code: string;
     intro: string;

@@ -23,9 +23,8 @@ const MAPS = {
       // 2층은 따로 걷지 않고 계단을 오르면 바로 2층 객실로 들어간다.
       rooms: { area: [60, 20, 240, 110], trigger: [140, 160, 80, 34], exit: [180, 232] },
     },
-    suspects: { miryeong: 'kitchen', jaeho: 'infirmary', seojin: 'study', eunwoo: 'rooms' },
-    // 방 장면에서 용의자 초상이 서는 가로 위치(%). 조사 지점을 가리지 않는 자리다.
-    stand: { miryeong: 92, jaeho: 90, seojin: 9, eunwoo: 90 },
+    suspects: { miryeong: 'kitchen', jaeho: 'infirmary', seojin: 'rooms', eunwoo: 'rooms' },
+    victim: 'study',
   },
   theater: {
     size: [360, 460],
@@ -51,7 +50,7 @@ const MAPS = {
       lobby: { area: [200, 340, 140, 100], exit: [180, 408] },
     },
     suspects: { sera: 'stage', taemin: 'backstage', seunghee: 'booth', yujin: 'stage' },
-    stand: { sera: 12, taemin: 12, seunghee: 91, yujin: 92 },
+    victim: 'dressing',
   },
   lighthouse: {
     size: [360, 460],
@@ -72,7 +71,7 @@ const MAPS = {
       minbak: { area: [230, 300, 100, 90], exit: [182, 345] },
     },
     suspects: { hanul: 'tower', deokbae: 'chief', jeonghui: 'workshop', seojun: 'minbak' },
-    stand: { hanul: 92, deokbae: 14, jeonghui: 88, seojun: 88 },
+    victim: 'tower',
   },
   train: {
     size: [360, 460],
@@ -96,7 +95,7 @@ const MAPS = {
       dining: { area: [130, 350, 150, 90], exit: [112, 395] },
     },
     suspects: { harin: 'dining', doyun: 'dining', junghoon: 'crew', yujeong: 'corridor' },
-    stand: { harin: 92, doyun: 72, junghoon: 12, yujeong: 88 },
+    victim: 'cabin',
   },
 };
 
@@ -113,6 +112,7 @@ const Minimap = (() => {
   let map = null;
   let id = null;
   let names = {};
+  let victim = null;
   let onEnter = null;
   let pos = null;
   let here = null;
@@ -132,10 +132,11 @@ const Minimap = (() => {
     el.style.top = pct(y, 1);
   };
 
-  function init(scenarioId, locations, enter) {
+  function init(scenarioId, locations, enter, victimData) {
     id = scenarioId;
     map = MAPS[id];
     names = Object.fromEntries(locations.map((l) => [l.id, l.name]));
+    victim = victimData;
     onEnter = enter;
     pos = [...map.start];
     here = null;
@@ -292,6 +293,16 @@ const Minimap = (() => {
     root.appendChild(icon);
   }
 
+  function victimIcon() {
+    const [x, y, , h] = map.rooms[map.victim].area;
+    const icon = document.createElement('span');
+    icon.className = 'mm-suspect victim';
+    icon.title = victim.name;
+    icon.innerHTML = ART.portrait(victim.portrait);
+    place(icon, [x + 20, y + h - 20]);
+    root.appendChild(icon);
+  }
+
   function render(container) {
     if (here) {
       pos = [...map.rooms[here].exit];
@@ -311,6 +322,7 @@ const Minimap = (() => {
     root = container.querySelector('.minimap');
     place(root.querySelector('.mm-detective'), pos);
     met.forEach(suspectIcon);
+    if (victim) victimIcon();
     root.querySelectorAll('.mm-room').forEach((b) => b.addEventListener('click', () => walkTo(b.dataset.room)));
     loop(root);
   }

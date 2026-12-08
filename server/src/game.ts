@@ -51,6 +51,7 @@ export function publicView(state: SessionState) {
       spots: spots.map(({ id, label, x, y, medium, large }) => ({ id, label, x, y, medium, large })),
     })),
     suspects: sc.suspects.map(({ id, name, role, portrait, intro, talk }) => ({ id, name, role, portrait, intro, talk })),
+    victim: sc.victim,
     accusation: { code: sc.accusation.code, intro: sc.accusation.intro, questions: sc.accusation.questions },
     lives: state.lives,
     maxLives: MAX_LIVES,
