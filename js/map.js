@@ -132,11 +132,11 @@ const Minimap = (() => {
     el.style.top = pct(y, 1);
   };
 
-  function init(scenarioId, locations, enter, victimData) {
+  function init(scenarioId, locations, enter) {
     id = scenarioId;
     map = MAPS[id];
     names = Object.fromEntries(locations.map((l) => [l.id, l.name]));
-    victim = victimData;
+    victim = null;
     onEnter = enter;
     pos = [...map.start];
     here = null;
@@ -332,6 +332,10 @@ const Minimap = (() => {
     met.set(sus.id, sus);
   }
 
+  function meetVictim(v) {
+    victim = v;
+  }
+
   const inspect = () => {
     const passage = root?.isConnected && passageAt(pos);
     if (passage) enter(passage);
@@ -355,5 +359,5 @@ const Minimap = (() => {
   window.addEventListener('blur', () => keys.clear());
   bindStick(document.getElementById('stick'));
 
-  return { init, render, meet };
+  return { init, render, meet, meetVictim };
 })();
