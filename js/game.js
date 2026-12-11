@@ -104,7 +104,7 @@ function enterPlay() {
   $('hint-btn').disabled = false;
   show('play');
   if (map) {
-    Minimap.init(state.scenarioId, sc.locations, (id) => openLocation(sc.locations.find((l) => l.id === id)), sc.victim);
+    Minimap.init(state.scenarioId, sc.locations, (id) => openLocation(sc.locations.find((l) => l.id === id)));
     openMap();
   } else {
     openLocation(sc.locations.find((l) => l.id === sc.start));
@@ -209,6 +209,7 @@ function talkInRoom(sus, card) {
 
 function viewVictim(victim, card) {
   if (state.view.focus) return;
+  Minimap.meetVictim(victim);
   focusPerson(victim, card);
   say(victim.name, victim.death, null, backChoice());
 }
