@@ -31,6 +31,7 @@ export const mansion: Scenario = {
     plant_book: { name: '식물 도감', icon: 'doc', desc: '서재 책장에 거꾸로 꽂혀 있던 식물 도감. 흰종꽃 페이지 모서리가 접혀 있고, 치사량 부분에 손때가 묻어 있다.' },
     jaeho_note: { name: '윤재호의 수첩', icon: 'doc', desc: '흰종꽃 잎을 말려 가루로 만드는 방법과 치사량이 적혀 있다.' },
     poison_capsule: { name: '왕진 가방 속 캡슐', icon: 'pill', desc: '윤재호의 왕진 가방에서 나온 캡슐. 안에 녹색 가루가 들어 있다.' },
+    chore_board: { name: '주방 일과표', icon: 'doc', desc: '주방 벽 칠판의 일과표. "주인님 저녁 — 약: 윤 선생님 / 홍차: 미령"이라고 적혀 있다.' },
   },
 
   locations: [
@@ -49,8 +50,7 @@ export const mansion: Scenario = {
       desc: '저녁 설거지가 끝난 주방이다. 찻주전자가 행주 위에 놓여 있다.',
       spots: [
         { id: 'teapot', label: '찻주전자', x: 37, y: 64, clue: 'teapot', text: '주전자 옆에 집사의 메모가 있다. "주인님, 서진 아가씨, 내 몫까지 세 잔." 같은 주전자의 차를 세 명이 마셨다는 뜻이다.' },
-        { id: 'cups', label: '찻잔 건조대', x: 56, y: 67, text: '씻어 엎어 둔 찻잔이 세 개 있다. 모두 깨끗하다.' },
-        { id: 'trash', label: '쓰레기통', x: 80, y: 64, text: '찻잎 찌꺼기와 포장지뿐이다. 특별한 것은 없다.' },
+        { id: 'board', label: '칠판', x: 25, y: 37, clue: 'chore_board', text: '벽에 걸린 칠판에 분필로 일과표가 적혀 있다. "주인님 저녁 — 약: 윤 선생님 / 홍차: 미령."' },
       ],
     },
     {
@@ -124,6 +124,7 @@ export const mansion: Scenario = {
         maid_secret: { text: '집사도 오래전부터 알고 있었다고요? 침묵을 지켜 준 대가로 무엇을 받았는지 물어보셨습니까?' },
         pillbox: { text: '제가 매주 채우는 통입니다. 한 알쯤 흘리셨겠죠. 이건 제가 보관하겠습니다.' },
         teapot: { text: '차는 집사가 우렸다죠. 저라면 그쪽부터 보겠습니다.' },
+        chore_board: { text: '약통 관리는 제 일이 맞습니다. 그게 약에 문제가 있었다는 증거는 아니지요. 그날 입에 들어간 건 집사가 우린 차도 있습니다.' },
         muddy_shoes: { text: '비 오기 전에 산책을 했을 뿐입니다.' },
         footprint: { text: '정원 흙이 다 그렇죠.' },
         poison_plant: { text: '온실 식물이요? 저는 식물에 관심이 없습니다.' },
@@ -156,6 +157,7 @@ export const mansion: Scenario = {
         pillbox: { text: '약에는 손대지 않습니다. 약통은 윤 선생님만 만지세요. 오늘 저녁에도… 아닙니다, 제가 함부로 말씀드릴 일이 아니에요.', known: { clue: 'maid_testimony', text: '약에는 손대지 않습니다. 약통은 윤 선생님만 만지세요. 저녁에 약통을 채우실 때 그 캡슐을 들고 계셨어요.' } },
         empty_capsules: { text: '그 캡슐… 저녁에 윤 선생님이 약통을 채우실 때 들고 계시던 거랑 같네요.', gives: 'maid_testimony' },
         teapot: { text: '네, 같은 주전자로 아가씨와 저도 마셨어요. 보시다시피 저희는 멀쩡합니다.' },
+        chore_board: { text: '제가 적어 둔 일과표예요. 저는 차만 맡고, 약은 윤 선생님 일이에요. 약통 뚜껑도 열어 본 적이 없습니다.' },
         tea_cup: { text: '그 차는 제가 우렸어요. 아가씨와 저도 같은 차를 마셨습니다.' },
         footprint: { text: '온실은 주인님이 아끼시던 곳이라 저는 그쪽에 가지 않습니다.' },
         poison_plant: { text: '흰종꽃이요? …그러고 보니 어제 윤 선생님이 온실 쪽 문으로 들어오실 때 떨어뜨린 수첩이 있어요. 돌려드리려고 챙겨 뒀는데, 흰종꽃 그림이 그려져 있었습니다. 여기 있습니다.', gives: 'jaeho_note' },
@@ -180,6 +182,7 @@ export const mansion: Scenario = {
         old_photo: { text: '주인님이 아끼던 사진이에요. 왜 제 방에 있는지는… 지금은 말씀드리기 어려워요. 이 집 사진이라면 집사님이 저보다 잘 아시겠죠.', known: { clue: 'secret', text: '제 어머니와 주인님이에요. 이제는 숨길 이유가 없네요. 이 사진 한 장 들고 아버지를 찾아왔어요.' } },
         secret: { text: '네, 주인님은 제 아버지예요. 저는 출생을 확인하러 왔지, 상속을 요구하러 온 게 아니에요. 서진 씨는 유언장에 제 이름이 있는 걸 보고 제가 돈을 노린다고 했지만요.' },
         maid_secret: { text: '집사님도 어머니를 알고 있었군요. 제가 이 집에 온 뒤에도 모른 척했어요. …네, 주인님은 제 아버지셨어요. 그걸 확인하러 왔을 뿐, 해치지는 않았어요.', gives: 'secret' },
+        chore_board: { text: '주인님 일정은 제가 챙기지만, 저녁 약과 차는 칠판에 적힌 대로예요. 약은 윤 선생님이, 차는 집사님이 맡으세요.' },
         med_record: { text: '…이 숫자, 제가 타이핑한 표에 있었어요. 주인님이 이것 때문에 며칠을 못 주무셨어요. 이제 숨길 이유가 없네요. 보여 드릴게요.', gives: 'annex' },
       },
       fallback: '드릴 말씀이 없어요.',
@@ -231,6 +234,7 @@ export const mansion: Scenario = {
 
   adHints: [
     { clue: 'pillbox', text: '서재 책상 위의 약통을 살펴봐야겠다.' },
+    { clue: 'chore_board', text: '주방 벽의 칠판을 살펴봐야겠다.' },
     { clue: 'empty_capsules', text: '의무실의 약품 선반을 살펴봐야겠다.' },
     { clue: 'maid_testimony', needs: 'empty_capsules', text: '빈 캡슐을 박미령에게 보여 줘야겠다.' },
     { clue: 'med_record', text: '의무실의 투약 기록 장부를 살펴봐야겠다.' },

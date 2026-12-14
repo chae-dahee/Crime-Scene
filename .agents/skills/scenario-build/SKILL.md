@@ -37,6 +37,7 @@ description: 검증된 추리게임 시나리오 문서와 생성된 이미지�
 - spot이 다른 spot과 겹치지 않게 한다.
 - spot 문구와 단서 설명은 `.agents/skills/scenario-design/SKILL.md`의 단서와 추리 원칙을 따른다.
 - 단서가 없는 spot은 장소의 분위기나 배경 사실을 보여 주되, 추리를 대신하지 않는다.
+- 장소마다 단서가 없는 spot은 단서를 주는 spot보다 적게 둔다.
 
 ### 증언
 
