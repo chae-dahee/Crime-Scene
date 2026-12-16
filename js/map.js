@@ -97,6 +97,28 @@ const MAPS = {
     suspects: { harin: 'dining', doyun: 'dining', junghoon: 'crew', yujeong: 'corridor' },
     victim: 'cabin',
   },
+  pageant: {
+    size: [360, 460],
+    start: [180, 420],
+    walkable: [[168, 150, 24, 282], [130, 238, 40, 14], [190, 238, 40, 14], [130, 358, 40, 14], [190, 358, 40, 14]],
+    nodes: {
+      entry: [180, 420], hallB: [180, 365], hallA: [180, 245], stage: [180, 154],
+      dressing: [140, 245], office: [220, 245], fitting: [140, 365], winner: [220, 365],
+    },
+    edges: [
+      ['entry', 'hallB'], ['hallB', 'hallA'], ['hallA', 'stage'], ['hallA', 'dressing'], ['hallA', 'office'],
+      ['hallB', 'fitting'], ['hallB', 'winner'],
+    ],
+    rooms: {
+      stage: { area: [20, 20, 320, 140], exit: [180, 176] },
+      dressing: { area: [20, 180, 130, 120], exit: [164, 245] },
+      office: { area: [210, 180, 130, 120], exit: [196, 245] },
+      fitting: { area: [20, 310, 130, 110], exit: [164, 365] },
+      winner: { area: [210, 310, 130, 110], exit: [196, 365] },
+    },
+    suspects: { dain: 'stage', gyeongho: 'office', chaewon: 'fitting', gaeun: 'winner' },
+    victim: 'dressing',
+  },
 };
 
 const Minimap = (() => {
