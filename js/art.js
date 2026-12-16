@@ -373,6 +373,8 @@ const ART = (() => {
     glove: '<path d="M7 21v-8L5 9a1.5 1.5 0 0 1 2.5-1.5L9 10V4a1.5 1.5 0 0 1 3 0v5V3a1.5 1.5 0 0 1 3 0v6V5a1.5 1.5 0 0 1 3 0v9a7 7 0 0 1-2 5v2z"/>',
     watch: '<circle cx="12" cy="12" r="6"/><path d="M9 6l1-4h4l1 4 M9 18l1 4h4l1-4 M12 9v3l2 1 M18 12h2"/>',
     key: '<circle cx="7" cy="12" r="4"/><path d="M11 12h10 M18 12v3 M21 12v3"/>',
+    sash: '<path d="M6 3l12 18 M10 3l12 18 M6 3h4 M18 21h4"/>',
+    earring: '<path d="M12 3a2 2 0 0 1 0 4v4"/><circle cx="12" cy="16" r="4"/>',
   };
   const icon = (name) =>
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name] || icons.doc}</svg>`;
@@ -588,6 +590,41 @@ const ART = (() => {
       ${fpLabel(200, 66, '화물칸', 11)}${fpLabel(205, 160, '승무원실', 11)}
       ${fpLabel(205, 237, '2호', 9)}${fpLabel(205, 281, '3호 객실', 11)}${fpLabel(205, 323, '4호', 9)}
       ${fpLabel(205, 399, '식당칸', 11)}${fpLabel(48, 276, '침대칸', 10)}${fpLabel(48, 290, '복도', 10)}
+      ${compass(334, 440)}
+      ${vignette}
+    `, '0 0 360 460'),
+
+    pageant: svg(`
+      <defs>
+        ${fpBaseDefs}
+        ${pat('pg-stage', 20, 20, '<rect width="20" height="20" fill="#232a44"/><path d="M0 20h20M20 0v20" stroke="#323b5c" stroke-width="0.6"/>')}
+        ${pat('pg-marble', 16, 16, '<rect width="16" height="16" fill="#2c2a2e"/><path d="M0 12q6-6 16-2" fill="none" stroke="#3e3b40" stroke-width="0.6"/>')}
+        ${pat('pg-rose', 12, 12, '<rect width="12" height="12" fill="#5a3a44"/><circle cx="6" cy="6" r="1.2" fill="#6e4a54"/>')}
+        ${pat('pg-tile', 14, 14, '<rect width="14" height="14" fill="#6b6058"/><path d="M0 0h14M0 0v14" stroke="#564c45" stroke-width="0.6"/>')}
+      </defs>
+      <rect width="360" height="460" fill="#16120e"/>
+      <rect width="360" height="460" fill="url(#fp-grid)"/>
+      <rect x="26" y="26" width="320" height="410" fill="#000" opacity="0.4"/>
+
+      <rect x="20" y="20" width="320" height="140" fill="url(#pg-stage)"/>
+      <rect x="110" y="30" width="140" height="50" fill="#3a3250" stroke="#b08a4a" stroke-width="0.8"/>
+      <rect x="165" y="80" width="30" height="60" fill="#3a3250" stroke="#b08a4a" stroke-width="0.8"/>
+      <rect x="20" y="180" width="130" height="120" fill="url(#pg-rose)"/>
+      <rect x="20" y="310" width="130" height="110" fill="url(#pg-tile)"/>
+      <rect x="210" y="180" width="130" height="120" fill="url(#pg-marble)"/>
+      <rect x="210" y="310" width="130" height="110" fill="url(#pg-rose)"/>
+      <rect x="160" y="160" width="40" height="280" fill="url(#fp-plank)"/>
+      <rect x="170" y="166" width="20" height="270" fill="url(#fp-carpet)" stroke="#b08a4a" stroke-width="0.7"/>
+      ${lamp(180, 90, 70)}${lamp(85, 240, 45)}${lamp(275, 240, 45)}${lamp(85, 365, 45)}${lamp(275, 365, 45)}
+
+      <path d="M20 20H340V160H20Z M20 180H150V300H20Z M20 310H150V420H20Z M210 180H340V300H210Z M210 310H340V420H210Z" fill="none" stroke="#130e0a" stroke-width="7"/>
+      <path d="M20 20H340V160H20Z M20 180H150V300H20Z M20 310H150V420H20Z M210 180H340V300H210Z M210 310H340V420H210Z" fill="none" stroke="#8c7149" stroke-width="1.2"/>
+      <rect x="166" y="156" width="28" height="8" fill="#2b2018"/>
+      ${vdoor(150, 233, 1)}${vdoor(150, 353, 1)}${vdoor(210, 233, -1)}${vdoor(210, 353, -1)}
+      ${win(17, 210, 6, 60)}${win(17, 335, 6, 60)}${win(337, 210, 6, 60)}${win(337, 335, 6, 60)}
+
+      ${fpLabel(180, 118, '연회장 무대')}${fpLabel(85, 244, '피해자 대기실', 10)}${fpLabel(85, 369, '공동 피팅룸', 10)}
+      ${fpLabel(275, 244, '대회 사무국', 10)}${fpLabel(275, 369, '전년도 진 대기실', 10)}${fpLabel(180, 452, '호텔 복도', 9)}
       ${compass(334, 440)}
       ${vignette}
     `, '0 0 360 460'),
