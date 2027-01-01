@@ -303,6 +303,11 @@ const ART = (() => {
     pageantStage: 'assets/scenario5/backgrounds/ballroom-stage.png',
     pageantOffice: 'assets/scenario5/backgrounds/pageant-office.png',
     formerWinnerRoom: 'assets/scenario5/backgrounds/former-winner-room.png',
+    photoStudio: 'assets/scenario6/backgrounds/shooting-room.png',
+    photoDarkroom: 'assets/scenario6/backgrounds/darkroom.png',
+    photoGallery: 'assets/scenario6/backgrounds/exhibition-room.png',
+    photoRetouch: 'assets/scenario6/backgrounds/retouching-room.png',
+    photoAnnex: 'assets/scenario6/backgrounds/annex-studio.png',
   };
   Object.entries(paintedScenes).forEach(([scene, file]) => {
     const src = file.startsWith('assets/') ? file : `assets/scenario1/backgrounds/${file}.png`;
@@ -375,6 +380,11 @@ const ART = (() => {
     key: '<circle cx="7" cy="12" r="4"/><path d="M11 12h10 M18 12v3 M21 12v3"/>',
     sash: '<path d="M6 3l12 18 M10 3l12 18 M6 3h4 M18 21h4"/>',
     earring: '<path d="M12 3a2 2 0 0 1 0 4v4"/><circle cx="12" cy="16" r="4"/>',
+    optic: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><path d="M9.5 11a2.5 2.5 0 0 1 2.5-2"/>',
+    book: '<path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2z M12 6v14"/>',
+    frame: '<rect x="3" y="4" width="18" height="16"/><rect x="7" y="8" width="10" height="8"/>',
+    palette: '<path d="M12 4a8 8 0 1 0 0 16c2 0 2-2 1.5-3s.5-2.5 2.5-2.5h2.5c1 0 1.5-1 1.5-2.5a8 8 0 0 0-8-8z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="11" r="1"/>',
+    box: '<path d="M3 10h18v10H3z M5 10l2-6h10l2 6 M10 14h4"/>',
   };
   const icon = (name) =>
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name] || icons.doc}</svg>`;
@@ -626,6 +636,50 @@ const ART = (() => {
       ${fpLabel(180, 118, '연회장 무대')}${fpLabel(85, 244, '피해자 대기실', 10)}${fpLabel(85, 369, '공동 피팅룸', 10)}
       ${fpLabel(275, 244, '대회 사무국', 10)}${fpLabel(275, 369, '전년도 진 대기실', 10)}${fpLabel(180, 452, '호텔 복도', 9)}
       ${compass(334, 440)}
+      ${vignette}
+    `, '0 0 360 460'),
+
+    photostudio: svg(`
+      <defs>
+        ${fpBaseDefs}
+        ${pat('ps-oak', 30, 10, '<rect width="30" height="10" fill="#5a4630"/><path d="M0 10h30M15 0v10" stroke="#3d2e1f" stroke-width="0.6"/>')}
+        ${pat('ps-dark', 10, 10, '<rect width="10" height="10" fill="#3a1918"/><path d="M0 10h10M10 0v10" stroke="#54231f" stroke-width="0.6"/>')}
+        ${pat('ps-rug', 12, 12, '<rect width="12" height="12" fill="#2c3f3a"/><path d="M6 2l4 4-4 4-4-4z" fill="none" stroke="#45594f" stroke-width="0.6"/>')}
+        ${pat('ps-mat', 20, 10, '<rect width="20" height="10" fill="#6b5d42"/><path d="M0 10h20M20 0v10" stroke="#54492f" stroke-width="0.6"/>')}
+        ${pat('ps-yard', 18, 18, '<rect width="18" height="18" fill="#35362a"/><circle cx="5" cy="6" r="1.4" fill="#474837"/><circle cx="13" cy="13" r="1.1" fill="#292a20"/>')}
+      </defs>
+      <rect width="360" height="460" fill="#16120e"/>
+      <rect width="360" height="460" fill="url(#fp-grid)"/>
+      <rect x="26" y="26" width="210" height="100" fill="#000" opacity="0.4"/>
+      <rect x="26" y="156" width="250" height="280" fill="#000" opacity="0.4"/>
+
+      <rect x="270" y="130" width="70" height="300" fill="url(#ps-yard)"/>
+      <path d="M270 210H300V130" fill="none" stroke="#6b5b45" stroke-width="20"/>
+      <path d="M340 130V430H270" fill="none" stroke="#5a4a36" stroke-width="2"/>
+      <rect x="250" y="20" width="90" height="110" fill="url(#ps-mat)"/>
+      <rect x="20" y="20" width="210" height="100" fill="url(#fp-plank)"/>
+      <rect x="20" y="150" width="110" height="150" fill="url(#ps-oak)"/>
+      <rect x="20" y="300" width="110" height="130" fill="url(#ps-dark)"/>
+      <rect x="130" y="150" width="140" height="280" fill="url(#fp-plank)"/>
+      <rect x="190" y="250" width="80" height="180" fill="url(#ps-rug)"/>
+      <rect x="146" y="196" width="28" height="230" fill="url(#fp-carpet)" stroke="#b08a4a" stroke-width="0.7"/>
+      ${steps(132, 154, 6)}${steps(132, 78, 6)}
+      ${lamp(75, 225, 60)}${lamp(75, 365, 40)}${lamp(230, 340, 50)}${lamp(125, 70, 80)}${lamp(295, 75, 50)}${lamp(160, 300, 45)}
+
+      <path d="M20 20H230V120H20Z M250 20H340V130H250Z M20 150H270V430H20Z M130 150V430 M190 250V430 M20 300H130 M190 250H270" fill="none" stroke="#130e0a" stroke-width="7"/>
+      <path d="M20 20H230V120H20Z M250 20H340V130H250Z M20 150H270V430H20Z M130 150V430 M190 250V430 M20 300H130 M190 250H270" fill="none" stroke="#8c7149" stroke-width="1.2"/>
+      <rect x="148" y="116" width="24" height="8" fill="#2b2018"/>
+      <path d="M160 124V148" stroke="${fpLine}" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+
+      ${vdoor(130, 238, -1)}${vdoor(130, 338, -1)}${vdoor(190, 338, 1)}${vdoor(270, 198, 1)}
+      ${hdoor(288, 130, -1)}${hdoor(148, 430, -1)}
+      ${win(17, 190, 6, 70)}${win(40, 147, 70, 6)}${win(200, 427, 60, 6)}${win(267, 290, 6, 80)}
+      ${win(45, 17, 60, 6)}${win(145, 17, 60, 6)}${win(337, 45, 6, 60)}${win(265, 17, 60, 6)}
+
+      ${fpLabel(75, 215, '촬영실')}${fpLabel(75, 325, '암실')}${fpLabel(230, 300, '전시실')}
+      ${fpLabel(125, 56, '2층 수정실')}${fpLabel(295, 70, '별채 화실', 11)}
+      ${fpLabel(305, 330, '마당', 9)}${fpLabel(160, 139, '계단', 8)}${fpLabel(160, 448, '정문', 9)}
+      ${compass(334, 446)}
       ${vignette}
     `, '0 0 360 460'),
   };

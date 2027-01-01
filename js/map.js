@@ -119,6 +119,32 @@ const MAPS = {
     suspects: { dain: 'stage', gyeongho: 'office', chaewon: 'fitting', gaeun: 'winner' },
     victim: 'dressing',
   },
+  photostudio: {
+    size: [360, 460],
+    start: [160, 405],
+    walkable: [
+      [140, 166, 40, 250], [140, 196, 120, 42], [254, 203, 40, 14], [280, 140, 50, 280], [288, 122, 24, 24],
+      [110, 243, 40, 14], [110, 343, 40, 14], [170, 343, 40, 14],
+    ],
+    nodes: {
+      entry: [160, 405], hallB: [160, 350], hallA: [160, 250], back: [160, 210], yard: [300, 210],
+      studio: [122, 250], darkroom: [122, 350], gallery: [198, 350], retouch: [160, 180], annex: [300, 125],
+    },
+    edges: [
+      ['entry', 'hallB'], ['hallB', 'darkroom'], ['hallB', 'gallery'], ['hallB', 'hallA'], ['hallA', 'studio'],
+      ['hallA', 'back'], ['back', 'retouch'], ['back', 'yard'], ['yard', 'annex'],
+    ],
+    rooms: {
+      studio: { area: [20, 150, 110, 150], exit: [146, 250] },
+      darkroom: { area: [20, 300, 110, 130], exit: [146, 350] },
+      gallery: { area: [190, 250, 80, 180], exit: [174, 350] },
+      // 2층은 따로 걷지 않고 계단을 오르면 바로 수정실로 들어간다.
+      retouch: { area: [20, 20, 210, 100], trigger: [130, 150, 60, 40], exit: [160, 215] },
+      annex: { area: [250, 20, 90, 110], exit: [300, 150] },
+    },
+    suspects: { chilbok: 'darkroom', okgyeong: 'retouch', geumhui: 'gallery', ijun: 'annex' },
+    victim: 'studio',
+  },
 };
 
 const Minimap = (() => {

@@ -4,6 +4,7 @@ const LOBBY = [
   { id: 'lighthouse', title: '마지막 불빛', tag: '섬 · 용의자 4명', art: 'lighthouse', desc: '폭풍 치는 밤 등대 불이 꺼졌다. 다음 날 아침, 등대지기가 계단 아래에서 발견된다.' },
   { id: 'train', title: '종착역', tag: '야간열차 · 용의자 4명', art: 'train', desc: '폭설로 멈춘 침대열차. 잠긴 객실에서 출판사 대표가 숨진 채 발견된다.', locked: true, ad: true },
   { id: 'pageant', title: '왕관의 무게', tag: '호텔 연회장 · 용의자 4명', art: 'pageantVictimRoom', desc: '미인대회 본선 전날 밤, 우승 후보가 대기실에서 참가자 어깨띠에 목이 졸린 채 발견된다.' },
+  { id: 'photostudio', title: '빈 액자', tag: '1934년 사진관 · 용의자 4명', art: 'photoStudio', desc: '개업 20주년 전시를 사흘 앞둔 밤, 경성의 사진관 촬영실에서 주인이 숨진 채 발견된다.' },
 ];
 const API_BASE = location.hostname === 'localhost'
   ? 'http://localhost:8787'
